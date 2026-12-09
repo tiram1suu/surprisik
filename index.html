@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff4f8">
+  <title>Сюрпризик для Илюши 💗</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh; margin: 0; padding: 32px 18px;
+      display: grid; place-items: center; overflow-x: hidden;
+      background: radial-gradient(ellipse at 12% 15%, rgba(255,205,225,.55), transparent 34%),
+                  radial-gradient(ellipse at 88% 85%, rgba(255,220,235,.65), transparent 36%), #fff8fb;
+      color: #75445a; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page { width: min(100%,560px); display:flex; flex-direction:column; align-items:center; gap:24px; text-align:center; }
+    h1 { margin:0; color:#d66f9b; font-size:clamp(27px,6vw,42px); line-height:1.15; font-weight:800; letter-spacing:-.04em; text-wrap:balance; }
+    .subtitle { margin:-10px 0 2px; color:#a77b90; font-size:clamp(14px,3.5vw,17px); }
+    .envelope-toggle { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+    .envelope-card {
+      position:relative; display:grid; place-items:center; width:min(82vw,360px); aspect-ratio:1;
+      padding:20px; overflow:visible; border:1px solid rgba(239,190,211,.55); border-radius:30px;
+      background:rgba(255,255,255,.94);
+      box-shadow:0 12px 34px rgba(190,112,148,.18),0 3px 9px rgba(110,65,85,.08);
+      cursor:pointer; -webkit-tap-highlight-color:transparent; user-select:none;
+      transition:transform .25s ease,box-shadow .25s ease;
+    }
+    .envelope-card:hover { transform:translateY(-4px); box-shadow:0 18px 42px rgba(190,112,148,.23),0 3px 9px rgba(110,65,85,.08); }
+    .envelope-card:active { transform:scale(.98); }
+    .envelope-toggle:focus-visible + .envelope-card { outline:3px solid #e99abb; outline-offset:6px; }
+    .envelope-image { position:absolute; display:block; object-fit:contain; transition:opacity .5s ease,transform .65s cubic-bezier(.2,.8,.2,1); }
+    .closed { width:92%; height:92%; opacity:1; transform:scale(1); }
+    .opened { width:88%; height:90%; opacity:0; transform:scale(.72) rotate(-7deg); }
+    .envelope-toggle:checked + .envelope-card .closed { opacity:0; transform:scale(.55) rotate(12deg); }
+    .envelope-toggle:checked + .envelope-card .opened { opacity:1; transform:scale(1) rotate(0); }
+    .sparkle { position:absolute; z-index:2; pointer-events:none; color:#ed83ad; opacity:0; font-size:clamp(22px,6vw,32px); text-shadow:0 0 12px rgba(255,145,190,.6); }
+    .s1 { left:7%; top:18%; } .s2 { right:8%; top:21%; font-size:25px; }
+    .s3 { left:13%; bottom:18%; font-size:25px; } .s4 { right:11%; bottom:16%; } .s5 { left:48%; top:5%; font-size:21px; }
+    .envelope-toggle:checked + .envelope-card .sparkle { animation:pop 900ms ease-out both; }
+    .envelope-toggle:checked + .envelope-card .s2 { animation-delay:90ms; }
+    .envelope-toggle:checked + .envelope-card .s3 { animation-delay:160ms; }
+    .envelope-toggle:checked + .envelope-card .s4 { animation-delay:230ms; }
+    .envelope-toggle:checked + .envelope-card .s5 { animation-delay:60ms; }
+    .hint { margin:0; color:#bd829d; font-size:15px; font-weight:600; letter-spacing:.01em; }
+    .envelope-toggle:checked ~ .hint { color:#d66f9b; }
+    @keyframes pop {
+      0% { opacity:0; transform:translateY(12px) scale(.3) rotate(-20deg); }
+      35% { opacity:1; transform:translateY(-7px) scale(1.3) rotate(12deg); }
+      100% { opacity:0; transform:translateY(-28px) scale(.7) rotate(30deg); }
+    }
+    @media (max-width:480px) {
+      body { padding:24px 16px; } .page { gap:22px; }
+      .envelope-card { width:min(88vw,390px); border-radius:26px; }
+      .hint { font-size:14px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Сюрпризик для Илюши 💗</h1>
+    <p class="subtitle">Тут кое-что для тебя...</p>
+    <input class="envelope-toggle" type="checkbox" id="envelope" aria-label="Открыть или закрыть конверт">
+    <label class="envelope-card" for="envelope">
+      <img class="envelope-image closed" src="./imgs/close.jpeg" alt="Закрытый конверт">
+      <img class="envelope-image opened" src="./imgs/open.jpeg" alt="Открытый конверт">
+      <span class="sparkle s1" aria-hidden="true">✦</span>
+      <span class="sparkle s2" aria-hidden="true">♡</span>
+      <span class="sparkle s3" aria-hidden="true">✧</span>
+      <span class="sparkle s4" aria-hidden="true">♥</span>
+      <span class="sparkle s5" aria-hidden="true">✦</span>
+    </label>
+    <p class="hint">Нажми на конвертик, чтобы открыть ✨</p>
+  </main>
+</body>
+</html>
